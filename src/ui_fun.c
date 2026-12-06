@@ -3,7 +3,7 @@
 #include "ui_fun.h"
 #include "string_fun.h"
 
-int intro (int best_score) {
+int intro (void) {
 
     int choice;
 
@@ -52,9 +52,7 @@ int intro (int best_score) {
 
 }
 
-char *classic_mode_briefing (int best_score) {
-
-    char *ptr = malloc(50 * sizeof(char));
+void classic_mode_briefing (int best_score, char *ptr) {
 
     printf("\n============================================================\n");
     printf("               CLASSIC MODE // SINGLE PLAYER                \n");
@@ -80,14 +78,9 @@ char *classic_mode_briefing (int best_score) {
     printf("Current Record to Beat: %d guesses\n", best_score);
     printf("------------------------------------------------------------\n");
 
-    // Returns the memory address of the name.
-    return ptr;
-
 }
 
-char *custom_mode_briefing (int *min, int *max) {
-
-    char *ptr = malloc(50 * sizeof(char));
+void custom_mode_briefing (int *min, int *max, char *ptr) {
 
     printf("\n============================================================\n");
     printf("                CUSTOM MODE // SINGLE PLAYER                \n");
@@ -121,12 +114,9 @@ char *custom_mode_briefing (int *min, int *max) {
         goto ask_range;
     }
 
-    // Returns the memory address of the name.
-    return ptr;
-
 }
 
-void system_settings_briefing () {
+void system_settings_briefing (void) {
 
     char choice;
 
@@ -171,7 +161,7 @@ void system_settings_briefing () {
 
 }
 
-void exit_mode_briefing () {
+void exit_mode_briefing (void) {
 
     printf("\n============================================================\n");
     printf("The vault remains sealed. Until next time.\n");
@@ -185,20 +175,20 @@ void exit_mode_briefing () {
 void main_menu (int best_score, char *name_ptr, int *choice, int *min, int *max) {
 
     // Running Intro first
-    *choice = intro(best_score);
+    *choice = intro();
 
     // Giving a brefing based on users choice.
     switch(*choice) {
 
         case 1:
 
-        *name_ptr = classic_mode_briefing(best_score);
+        classic_mode_briefing(best_score, name_ptr);
 
         break;
 
         case 2:
 
-        *name_ptr = custom_mode_briefing(min, max);
+        custom_mode_briefing(min, max, name_ptr);
 
         break;
 
