@@ -1,0 +1,5 @@
+# Ignoring the executable file
+/game.exe
+
+# Ignoring the high score file
+/High_Score.txt
